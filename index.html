@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>suthida sunthonrak Cafe - Workshop 10</title>
+    <link rel="stylesheet" href="style10.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="Workshop10.html">
+                <img src="images/stalls-3452163_1280.png" alt="suthida sunthonrak Cafe Logo" class="logo-img">
+                <span class="logo-text">suthida sunthonrak Cafe</span>
+            </a>
+        </div>
+        <nav class="nav-links">
+            <a href="">About</a>
+            <a href="">Menu</a>
+            <a href="">Gallery</a>
+            <a href="">Access</a>
+            <a href="form.html" target="_blank" class="btn-reservation">RESERVATION</a>
+        </nav>
+    </header>
+
+    <section class="hero-slider" id="hero-slider">
+        <div class="slider-arrow prev" onclick="changeSlide(-1)">&#10094;</div>
+        
+        <div class="carousel-caption">
+            <h1 id="hero-title">COFFEE DRINKERS MAKE BETTER OLVERS</h1>
+        </div>
+        
+        <div class="slider-arrow next" onclick="changeSlide(1)">&#10095;</div>
+    </section>
+
+    <main class="content-container">
+        <h2 class="main-title">Menu</h2>
+        
+        <div class="layout-grid">
+            <section class="menu-section">
+                <div class="menu-card">
+                    <div class="img-wrapper">
+                        <img src="images/pic01.jpg" alt="Herbal Tea">
+                        <span class="badge-new">NEW</span>
+                    </div>
+                    <p>Herbal Tea</p>
+                </div>
+                <div class="menu-card">
+                    <div class="img-wrapper"><img src="images/pic02.jpg" alt="Today's Coffee"></div>
+                    <p>Today's Coffee</p>
+                </div>
+                <div class="menu-card">
+                    <div class="img-wrapper"><img src="images/pic03.jpg" alt="Cappuccino"></div>
+                    <p>Cappuccino</p>
+                </div>
+                <div class="menu-card">
+                    <div class="img-wrapper"><img src="images/pic04.jpg" alt="Organic Bread"></div>
+                    <p>Organic Bread</p>
+                </div>
+                <div class="menu-card">
+                    <div class="img-wrapper">
+                        <img src="images/pic05.jpg" alt="Fruit Yogurt">
+                        <span class="badge-new">NEW</span>
+                    </div>
+                    <p>Fruit Yogurt</p>
+                </div>
+                <div class="menu-card">
+                    <div class="img-wrapper"><img src="images/pic06.jpg" alt="Takeout"></div>
+                    <p>Takeout</p>
+                </div>
+            </section>
+
+            <aside class="info-aside">
+                <div class="info-box">
+                    <h3>รายการเมนู (Menu Section)</h3>
+                    <div class="info-item">
+                        <span class="date">Herbal Tea</span>
+                        <p>เมนูชาสมุนไพร</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="date">Today's Coffee</span>
+                        <p>เมนูกาแฟประจำวัน</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="date">Cappuccino</span>
+                        <p>เมนูคาปูชิโน่</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="date">Organic Bread</span>
+                        <p>เมนูขนมปังออร์แกนิก</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="date">Fruit Yogurt</span>
+                        <p>เมนูโยเกิร์ตผลไม้</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="date">Takeout</span>
+                        <p>เมนูสำหรับซื้อกลับบ้าน</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-left">68084580 suthida sunthonrak</div>
+        <div class="footer-right">
+            <a href="#"> มหาวิทยาลัยศรีปทุม 2210 ถนนพหลโยธิน แขวงเสนานิคม เขตจตุจักร กรุงเทพมหานคร 10900</a>
+            <a href="#"> suthida.sun@spumail.com </a>
+        </div>
+    </footer>
+
+    <script>
+        const slideData = [
+            { img: 'images/pic07.jpg', text: 'COFFEE DRINKERS MAKE BETTER OLVERS' },
+            { img: 'images/pic08.jpg', text: 'FRESHLY BREWED COFFEE EVERY MORNING' },
+            { img: 'images/pic09.jpg', text: 'ORGANIC BREAD & HOMEMADE PASTRY' },
+            { img: 'images/pic10.jpg', text: 'QUALITY BEANS FROM AROUND THE WORLD' },
+            { img: 'images/pic11.jpg', text: 'EXPERIENCE THE REAL TASTE' },
+            { img: 'images/pic12.jpg', text: 'COFFEE ART BY OUR BARISTAS' },
+            { img: 'images/pic14.jpg', text: 'VISIT US AT NANUN CAFE' }
+        ];
+        let currentIndex = 0;
+        function changeSlide(direction) {
+            currentIndex += direction;
+            if (currentIndex >= slideData.length) {
+                currentIndex = 0;
+            } else if (currentIndex < 0) {
+                currentIndex = slideData.length - 1;
+            }
+            const slider = document.getElementById('hero-slider');
+            const title = document.getElementById('hero-title');
+            slider.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('${slideData[currentIndex].img}')`;
+            title.innerText = slideData[currentIndex].text;
+        }
+    </script>
+</body>
+</html>
